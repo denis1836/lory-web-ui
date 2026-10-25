@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('f-crt_btn');
 
     const createArticle = async () => {
-        const projectId = document.getElementById('f-p_id').value;
+        const projectId = parseInt(document.getElementById('f-p_id').value, 10);
         const title = document.getElementById('f-title').value;
         const slug = document.getElementById('f-slug').value;
         const content = document.getElementById('f-content').value;
