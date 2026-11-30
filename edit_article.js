@@ -45,13 +45,43 @@ document.addEventListener('DOMContentLoaded', () => {
     const editArticle = async () => {
         ans.innerText = "";
         const articleId = parseInt(document.getElementById('f-art_id').value, 10);
+        const title = titleInput.value;
+        const content = contentInput.value;
 
         if (Number.isNaN(articleId)) {
             ans.innerText = "wrong article id format";
             return;
         }
 
-        ans.innerText = "Not implemented";
+        try {
+            const res = await fetch(`/api/article/edit/${articleId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: {
+                    id: articleId,
+                    title: title,
+                    content: content,
+                }
+            });
+
+            if (!res.ok) {
+                const errorText = await res.text();
+                ans.innerText = `api error (${res.status}): ${errorText}`;
+                console.error("api response error", res.status, errorText);
+                return;
+            }
+
+            const data = await res.json();
+            const article = data.article ?? data;
+            const articleRev = data.art_rev ?? data;
+
+            ans.innerText = `Article edited, see: ID: ${article.id} | Hash: ${articleRev.content_hash}`
+        } catch (err) {
+            ans.innerText = "conn error";
+            console.error(err);
+        }
     }
 
     loadBtn.addEventListener('click', loadArticle);
