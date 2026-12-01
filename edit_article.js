@@ -59,11 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: {
+                body: JSON.stringify({
                     id: articleId,
                     title: title,
                     content: content,
-                }
+                }),
             });
 
             if (!res.ok) {
