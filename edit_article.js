@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const titleInput = document.getElementById('f-title');
     const contentInput = document.getElementById('f-content');
-    
+    const messageInput = document.getElementById('f-message');
+
     const loadArticle = async () => {
         ans.innerText = "";
         const articleId = parseInt(document.getElementById('f-art_id').value, 10);
@@ -36,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.title = `Edit "${article.title}" - lory`;
             titleInput.value = article.title ?? '';
             contentInput.value = article.content ?? '';
+            messageInput.value = article.message ?? '';
         } catch (err) {
             ans.innerText = "conn error";
             console.error(err);
@@ -47,6 +49,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const articleId = parseInt(document.getElementById('f-art_id').value, 10);
         const title = titleInput.value;
         const content = contentInput.value;
+        const message = messageInput.value;
+        
+        if(message == "") {
+            ans.innerText = "enter rev message text";
+            return;
+        }
 
         if (Number.isNaN(articleId)) {
             ans.innerText = "wrong article id format";
@@ -63,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     id: articleId,
                     title: title,
                     content: content,
+                    message: message,
                 }),
             });
 
