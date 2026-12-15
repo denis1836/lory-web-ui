@@ -40,13 +40,27 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (a.content.length >= 200) {
                 a.content += "...";
             }
+                
+            const res = await fetch(`/api/user/${a.user_id}/info/name`, {
+                method: 'GET',
+                header: {
+                    'Content-Type': 'application/json',
+                },
+            })
+
+            if (!res.ok) {
+                throw new Error(`error fetching user name: ${res.status} - ${res.statusText}`);
+            }
+
+            const data = await res.json();
+            const user = Array.isArray(data) ? data : data.user;
 
             html += `
                 <div class="arts">
                     <h2>${a.title}</h2>
                     <sup><h4>project: ${a.project_id}</h4></sup>
                     <p>
-                        Created by: ${a.user_id}<br>
+                        Created by: ${user.name}<br>
                         Created at: ${formatLocalShort(a.created_at)}<br>
                         Last updated at: ${formatLocalShort(a.updated_at)}<br>
                     </p>
