@@ -41,24 +41,38 @@ document.addEventListener('DOMContentLoaded', async () => {
                 a.content += "...";
             }
                 
-            const res = await fetch(`/api/user/${a.user_id}/info/name`, {
+            const resU = await fetch(`/api/user/${a.user_id}/info/name`, {
                 method: 'GET',
                 header: {
                     'Content-Type': 'application/json',
                 },
             })
 
-            if (!res.ok) {
-                throw new Error(`error fetching user name: ${res.status} - ${res.statusText}`);
+            if (!resU.ok) {
+                throw new Error(`error fetching user name: ${resU.status} - ${resU.statusText}`);
             }
 
-            const data = await res.json();
-            const user = Array.isArray(data) ? data : data.user;
+            const dataU = await resU.json();
+            const user = Array.isArray(dataU) ? dataU : dataU.user;
+
+            const resP = await fetch(`/api/project/${a.project_id}/info/name`, {
+                method: 'GET',
+                header: {
+                    'Content-Type': 'application/json',
+                },
+            })
+
+            if (!resP.ok) {
+                throw new Error(`error fetching project name: ${resP.status} - ${resP.statusText}`);
+            }
+
+            const dataP = await resP.json();
+            const proj = Array.isArray(dataP) ? dataP : dataP.project;
 
             html += `
                 <div class="arts">
                     <h2>${a.title}</h2>
-                    <sup><h4>project: ${a.project_id}</h4></sup>
+                    <sup><h4>project: ${proj.name}</h4></sup>
                     <p>
                         Created by: ${user.name}<br>
                         Created at: ${formatLocalShort(a.created_at)}<br>
