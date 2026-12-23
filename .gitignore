@@ -1,6 +1,19 @@
-# some basic stuff for now
 *.log
 
 *.key
 *.env
 !.env.example
+
+# ignore uploads except for directories and test files
+uploads/**
+!uploads/**/
+uploads/**/*
+
+!uploads/assets/photo/844037368937f75d21c65801e3aed4daf934236007066733a5c21f54e76929e9.png
+!uploads/assets/sketch/2b37627a776c9d2bde20acf762725b7e964d1446715016f62bc7a1203ac55bf6.png
+!uploads/assets/video/a38e2a8a9d7fd6938d3a1df502c61923257131e0c574211a057be768f8849a18.mp4
+
+!uploads/users/avatars/TODO
+!uploads/users/banners/TODO
+!uploads/projects/icons/TODO
+!uploads/projects/banners/TODO

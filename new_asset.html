@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Asset - lory</title>
+</head>
+
+<body>
+    <form>
+        <h1>Add New Asset</h1>
+        <br>
+        <input type="number" id="f-p_id" placeholder="project id">
+        <br>
+        <label for="f-a_file">choose a file:</label><br>
+        <input type="file" id="f-a_file">
+        <br>
+        <label for="f-a_type">choose asset type:</label>
+        <select name="f-a_type" id="f-a_type">
+            <option value="photo">photo</option>
+            <option value="video">video</option>
+            <option value="sketch">sketch</option>
+        </select>
+        <br>
+        <input type="text" id="f-a_comment" placeholder="comment">
+        <br>
+        <input type="button" id="f-add_new_a_btn" value="Add Asset">
+        <br>
+        <p id="f-msg"></p>
+    </form>
+</body>
+<script src="new_asset.js"></script>
+</html>
