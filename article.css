@@ -1,0 +1,264 @@
+
+:root {
+  /* 1rem = 16px na szerokim ekranie, a przy wąskim proporcjonalnie mniej */
+  /* font-size: clamp(8px, 1.4vw, 16px); */
+
+}
+* {
+  --mainwidth: 1000px;
+  box-sizing: border-box; 
+  --tools-w:1.875rem; 
+ 
+}
+
+body {
+  display: grid;
+   grid-template-columns: 80px minmax(0, 1fr);  /* minmax pozwala kolumnie się kurczyć */
+  grid-template-areas:
+      "header     header"
+      "aside      navigation"
+      "aside      main"
+      "footer     footer";
+  margin: 0px;
+  padding-right: 20px;
+}
+
+aside {
+  grid-area: aside;
+  margin-right: 20px;
+  position: fixed;
+  height: 100%;
+  margin-top: 50px;
+  border-style: solid;
+  border-color: black;
+  border-width: 6px;
+  border-top: 0px;
+}
+
+#navigation {
+  margin-top: 70px;
+  margin-bottom: 10px;
+  grid-area: navigation;
+  margin-left: auto;
+  margin-right: auto;
+  border-style: solid;
+  border-color: black;
+  border-width: 6px;
+  max-width: var(--mainwidth);
+  width: 100%;
+}
+
+footer {
+  grid-area: footer;
+}
+
+main {
+  position: relative;
+  grid-area: main;
+  border-style: solid;
+  border-color: black;
+  border-width: 6px;
+  max-width: var(--mainwidth);
+  width: 100%; 
+  margin-left: auto;
+  margin-right: auto;
+  padding: 24px 36px;
+
+}
+
+header {
+  background-color: antiquewhite;
+  height: 50px;
+  border-style: solid;
+  border-color: black;
+  border-width: 5px;
+  grid-area: header;
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+}
+
+#m-gallery {
+  background: yellow;
+  min-height: 185px;
+  border-style: solid;
+  border-color: black;
+  border-width: 5px;
+  margin: 3px;
+}
+
+#m-head {
+  background-color: aliceblue;
+  min-height: 70px;
+  border-style: solid;
+  border-color: black;
+  border-width: 5px;
+  margin: 3px;
+}
+
+#m-content {
+  background-color: dodgerblue;
+  min-height: 50px;
+  border-style: solid;
+  border-color: black;
+  border-width: 5px;
+  margin: 3px;
+  display: inline-block;
+  width: clamp(950, 1000, 1100);
+
+  padding: 10px;
+}
+
+#m-comments {
+  background-color: orange;
+  min-height: 50px;
+  border-style: solid;
+  border-color: black;
+  border-width: 5px;
+  margin: 3px;
+}
+
+#m-bibliography {
+  background-color: aquamarine;
+  min-height: 50px;
+  border-style: solid;
+  border-color: black;
+  border-width: 5px;
+  margin: 3px;
+}
+
+#m-ext_urls {
+  background-color: blueviolet;
+  min-height: 50px;
+  border-style: solid;
+  border-color: black;
+  border-width: 5px;
+  margin: 3px;
+}
+
+#m-misc {
+  background-color: palevioletred;
+  min-height: 50px;
+  border-style: solid;
+  border-color: black;
+  border-width: 5px;
+  margin: 3px;
+}
+
+.link {
+  color: #4a90e2;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+#m-misc-languages {
+  background-color: rgb(221, 68, 119);
+  min-height: 50px;
+  margin: 3px;
+  border-style: solid;
+  border-color: black;
+}
+
+#m-misc-navigation {
+  background-color: rgb(198, 33, 88);
+  min-height: 50px;
+  margin: 3px;
+  border-style: solid;
+}
+
+#m-misc-references {
+  background-color: rgb(142, 3, 50);
+  min-height: 50px;
+  margin: 3px;
+  border-style: solid;
+}
+
+#m-misc-trivia {
+  background-color: rgb(147, 43, 77);
+  min-height: 50px;
+  margin: 3px;
+  border-style: solid;
+}
+
+aside {
+  background-color: bisque;
+  z-index: 100;
+}
+
+#m-side_tools_wrapper {
+  position: absolute;
+  height: 100%;
+  right: -20px;
+  top: 0px;
+  z-index: 10;
+  width: 30px;
+ 
+  flex-direction: column;
+}
+
+#m-side_tools {
+  position: sticky;
+  top: 106px; 
+}
+
+.m-side_tools-btns {
+  width: 25px;              /* 1.5625rem by było 25px */
+  height: 25px;
+  
+}
+
+#m-content-infobox {
+  width: min(100%, 200px);                /* 12.5rem by było min(100%, 200px) */
+  height: 500px;              /* 31.25rem by było 500px */
+  clear: left;
+  float: right;
+  border-style: solid;
+  border-color: black;
+  border-width: 5px;
+  background-color: darkgoldenrod;
+  margin-left: 10px;
+}
+
+#title {
+  padding: 0px;
+  text-align: left;
+}
+
+#m-head-bottom {
+  display: flex;
+}
+
+#m-head-bottom-title {
+  width: 60%;
+  right: 100%;
+}
+
+#m-head-bottom-actions {
+  width: 40%;
+  left: 100%;
+}
+
+/*@media (max-width: 800px) {
+  body {
+      grid-template-columns: 56px minmax(0, 1fr);
+      padding-right: 10px;
+  }
+
+  aside {
+      width: 46px;
+  }
+
+  main {
+      padding: 12px calc(var(--tools-w) + 6px) 12px 12px;
+  }
+
+  #m-content-infobox {
+      float: none;      /* infobox nie opływa, tylko ląduje nad tekstem *
+      width: 100%;
+      margin-left: 0;
+  }
+}
+*/
