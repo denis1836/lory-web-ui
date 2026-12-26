@@ -1,0 +1,35 @@
+* {
+    --asset-card-bg-color: #2c2e2d;
+    --asset-card-font-color: #FFFFFF;
+}
+
+.assets {
+    width: 70%;
+    background: var(--asset-card-bg-color);
+    color: var(--asset-card-font-color);
+    padding: 10px;
+    overflow: hidden;
+}
+
+.assets img {
+    float: left;
+    width: 200px;
+    height: 150px;
+    margin-right: 12px;
+}
+
+.assets video {
+    float: left;
+    width: 200px;
+    height: 150px;
+    margin-right: 12px;
+}
+
+.asset_details {
+    margin-left: 212px;
+}
+
+hr {
+    width: 70%;
+    clear: both;
+}

@@ -61,50 +61,46 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             let html = "";
             for (const a of assets) {
-                if (a.comment >= 100) {
-                    a.comment += " ...";
-                }
-            
-                const resU = await fetch(`/api/user/${a.user_id}/info/name`, {
-                    method: 'GET',
-                    header: {
-                        'Content-Type': 'application/json',
-                    },
-                })
+                if (a.comment.length >= 100) {
+                    a.comment += "...";
 
+                }
+
+                const resU = await fetch(`/api/user/${a.user_id}/info/name`);
                 if (!resU.ok) {
                     throw new Error(`error fetching user name: ${resU.status} - ${resU.statusText}`);
                 }
 
                 const dataU = await resU.json();
-                const user = Array.isArray(dataU) ? dataU : dataU.user;
+                const user = Array.isArray(dataU) ? dataU[0] : dataU.user;
 
-                if (a.asset_type == "photo" || a.asset_type == "sketch") {
-                    imagePath = `/media/uploads/assets/${a.asset_type}/${a.hash}.png`
-                } else if (a.asset_type == "video") {
-                    imagePath = `/media/uploads/assets/video/${a.hash}.mp4`
+                let mediaHtml = "";
+                if (a.asset_type === "photo" || a.asset_type === "sketch") {
+                    const imagePath = `/media/uploads/assets/${a.asset_type}/${a.hash}.png`;
+                    mediaHtml = `<img src="${imagePath}" alt="${a.asset_type} ${a.hash}">`;
+                } else if (a.asset_type === "video") {
+                    const videoPath = `/media/uploads/assets/video/${a.hash}.mp4`;
+                    mediaHtml = `<video src="${videoPath}" controls preload="metadata"></video>`;
                 } else {
-                    throw new Error(`wrong asset type: ${a.asset_type} for asset: ${a}`)
+                    throw new Error(`wrong asset type: ${a.asset_type} for asset: ${a.ast_id}`);
                 }
-                
-                // videos don't work for now
 
                 html += `
-                <div class="assets">
-                    <img src="${imagePath}" alt="${imagePath}">
-                    <div class="asset_details">
-                        <sup><h4>Added by: ${user.name} [uid: ${a.user_id}]</h4></sup>
-                        <p>
-                            asset id: ${a.ast_id}<br>
-                            hash: ${a.hash}<br>
-                            asset_type: ${a.asset_type}
-                            Created at: ${formatLocalShort(a.created_at)}<br>
-                        </p>
-                        <p>${a.comment}</p>
+                    <div class="assets">
+                        ${mediaHtml}
+                        <div class="asset_details">
+                            <h4>Added by: ${user.name} [uid: ${a.user_id}]</h4>
+                            <p>
+                                asset id: ${a.ast_id}<br>
+                                hash: ${a.hash}<br>
+                                asset_type: ${a.asset_type}<br>
+                                Created at: ${formatLocalShort(a.created_at)}
+                            </p>
+                            <p>${a.comment}</p>
+                        </div>
                     </div>
-                </div>
-                <hr>
-            `;
+                    <hr>
+                `;
             }
 
             aBox.innerHTML = html;
