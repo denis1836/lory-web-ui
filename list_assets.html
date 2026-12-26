@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Assets - lory</title>
+</head>
+
+<body>
+    <h1>Search Assets: </h1>
+    <br>
+    <form>
+        <input type="number" id="f-a_pid" placeholder="project id">
+        <input type="number" id="f-a_uid" placeholder="user id">
+        <select name="f-a_type" id="f-a_type">
+            <option value="all">all</option>
+            <option value="photo">photo</option>
+            <option value="video">video</option>
+            <option value="sketch">sketch</option>
+        </select>
+        <input type="text" id="f-a_comment" placeholder="comment">
+        <input type="button" id="f-a_list_btn" value="list">
+    </form>
+    <hr>
+    <div id="ast_space">
+
+    </div>
+</body>
+<script src="./list_assets.js"></script>
+</html>
