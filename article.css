@@ -1,10 +1,13 @@
 
 :root {
-  /* 1rem = 16px na szerokim ekranie, a przy wąskim proporcjonalnie mniej */
-  /* font-size: clamp(8px, 1.4vw, 16px); */
+  /* 1rem = 12px na szerokim ekranie, a przy wąskim proporcjonalnie mniej */
+  /* font-size: clamp(8px, 1.4vw, 12px); */
 
 }
 * {
+  --bordercolor: #55b6eb;
+  --insidebg: #1a1e21;
+  --outsidebg: #2a2d32;
   --mainwidth: 1000px;
   box-sizing: border-box; 
   --tools-w:1.875rem; 
@@ -12,6 +15,7 @@
 }
 
 body {
+  background-color: #2a2d32;
   display: grid;
    grid-template-columns: 80px minmax(0, 1fr);  /* minmax pozwala kolumnie się kurczyć */
   grid-template-areas:
@@ -25,13 +29,15 @@ body {
 
 aside {
   grid-area: aside;
+  background-color: #2a2d32;
   margin-right: 20px;
   position: fixed;
   height: 100%;
   margin-top: 50px;
   border-style: solid;
-  border-color: black;
-  border-width: 6px;
+  border-color: #62656a;
+  border-left: 2px;
+  z-index: 100;
   border-top: 0px;
 }
 
@@ -42,8 +48,8 @@ aside {
   margin-left: auto;
   margin-right: auto;
   border-style: solid;
-  border-color: black;
-  border-width: 6px;
+  border-color: var(--bordercolor);
+  border-width: 2px;
   max-width: var(--mainwidth);
   width: 100%;
 }
@@ -53,25 +59,27 @@ footer {
 }
 
 main {
+  background-color: var(--outsidebg);
   position: relative;
   grid-area: main;
   border-style: solid;
-  border-color: black;
-  border-width: 6px;
+  border-color: var(--bordercolor);
+  border-width: 2px;
   max-width: var(--mainwidth);
   width: 100%; 
   margin-left: auto;
   margin-right: auto;
-  padding: 24px 36px;
+  padding: 24px 32px;
 
 }
 
 header {
-  background-color: antiquewhite;
+  background-color: #31363a;
   height: 50px;
   border-style: solid;
-  border-color: black;
-  border-width: 5px;
+  border-top: 2px;
+  border-color:#62656a;
+
   grid-area: header;
   position: fixed;
   width: 100%;
@@ -79,30 +87,30 @@ header {
 }
 
 #m-gallery {
-  background: yellow;
+  background: var(--insidebg);
   min-height: 185px;
-  border-style: solid;
-  border-color: black;
-  border-width: 5px;
-  margin: 3px;
+  
+
+ 
+  
 }
 
 #m-head {
-  background-color: aliceblue;
+  background-color: var(--insidebg);
   min-height: 70px;
-  border-style: solid;
-  border-color: black;
-  border-width: 5px;
-  margin: 3px;
+
+
+ 
+  
 }
 
 #m-content {
-  background-color: dodgerblue;
+  background-color: var(--insidebg);
   min-height: 50px;
-  border-style: solid;
-  border-color: black;
-  border-width: 5px;
-  margin: 3px;
+ 
+
+ 
+  
   display: inline-block;
   width: clamp(950, 1000, 1100);
 
@@ -110,39 +118,39 @@ header {
 }
 
 #m-comments {
-  background-color: orange;
+  background-color: var(--insidebg);
   min-height: 50px;
-  border-style: solid;
-  border-color: black;
-  border-width: 5px;
-  margin: 3px;
+
+
+ 
+  
 }
 
 #m-bibliography {
-  background-color: aquamarine;
+  background-color: var(--insidebg);
   min-height: 50px;
-  border-style: solid;
-  border-color: black;
-  border-width: 5px;
-  margin: 3px;
+ 
+
+ 
+  
 }
 
 #m-ext_urls {
-  background-color: blueviolet;
+  background-color: var(--insidebg);
   min-height: 50px;
-  border-style: solid;
-  border-color: black;
-  border-width: 5px;
-  margin: 3px;
+ 
+
+ 
+  
 }
 
 #m-misc {
-  background-color: palevioletred;
+  background-color: var(--insidebg);
   min-height: 50px;
-  border-style: solid;
-  border-color: black;
-  border-width: 5px;
-  margin: 3px;
+ 
+
+ 
+  
 }
 
 .link {
@@ -155,38 +163,34 @@ header {
 }
 
 #m-misc-languages {
-  background-color: rgb(221, 68, 119);
+  background-color: rgb(var(--insidebg), 68, 119);
   min-height: 50px;
-  margin: 3px;
-  border-style: solid;
-  border-color: black;
+  
+  
+
 }
 
 #m-misc-navigation {
-  background-color: rgb(198, 33, 88);
+  background-color: rgb(var(--insidebg), 33, 88);
   min-height: 50px;
-  margin: 3px;
-  border-style: solid;
+  
+  
 }
 
 #m-misc-references {
-  background-color: rgb(142, 3, 50);
+  background-color: rgb(var(--insidebg), 3, 50);
   min-height: 50px;
-  margin: 3px;
-  border-style: solid;
+  
+ 
 }
 
 #m-misc-trivia {
-  background-color: rgb(147, 43, 77);
+  background-color: rgb(var(--insidebg), 43, 77);
   min-height: 50px;
-  margin: 3px;
-  border-style: solid;
+  
+  
 }
 
-aside {
-  background-color: bisque;
-  z-index: 100;
-}
 
 #m-side_tools_wrapper {
   position: absolute;
@@ -201,7 +205,7 @@ aside {
 
 #m-side_tools {
   position: sticky;
-  top: 106px; 
+  top: 102px; 
 }
 
 .m-side_tools-btns {
@@ -216,9 +220,9 @@ aside {
   clear: left;
   float: right;
   border-style: solid;
-  border-color: black;
-  border-width: 5px;
-  background-color: darkgoldenrod;
+
+ 
+  background-color: #303338;
   margin-left: 10px;
 }
 
@@ -243,16 +247,16 @@ aside {
 
 /*@media (max-width: 800px) {
   body {
-      grid-template-columns: 56px minmax(0, 1fr);
+      grid-template-columns: 52px minmax(0, 1fr);
       padding-right: 10px;
   }
 
   aside {
-      width: 46px;
+      width: 42px;
   }
 
   main {
-      padding: 12px calc(var(--tools-w) + 6px) 12px 12px;
+      padding: 12px calc(var(--tools-w) + 2px) 12px 12px;
   }
 
   #m-content-infobox {
