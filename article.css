@@ -170,7 +170,16 @@ header {
   color: rgba(0,0,0,0.2);
 }
 
-a:before {
+.projectlink {
+  color: #4a90e2;
+  text-decoration: none;
+}
+
+.projectlink:hover {
+  text-decoration: underline;
+}
+
+.projectlink:before {
   content: '\01AA  ';
 }
 
