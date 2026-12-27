@@ -230,7 +230,15 @@ header {
 .m-side_tools-btns {
   width: 25px;              /* 1.5625rem by było 25px */
   height: 25px;
+  background-color: #303338;
   
+  
+}
+
+.m-head-bottom-actions-btns {
+  width: 25px;              /* 1.5625rem by było 25px */
+  height: 25px;
+  background-color: transparent;
 }
 
 #m-content-infobox {
@@ -238,7 +246,7 @@ header {
   height: 500px;              /* 31.25rem by było 500px */
   clear: left;
   float: right;
-  border-style: solid;
+  
 background-color: #303338;
   margin-left: 10px;
 }
