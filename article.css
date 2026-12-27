@@ -91,8 +91,6 @@ header {
   min-height: 185px;
   
 
- 
-  
 }
 
 #m-head {
@@ -100,8 +98,6 @@ header {
   min-height: 70px;
 
 
- 
-  
 }
 
 #m-content {
@@ -109,8 +105,6 @@ header {
   min-height: 50px;
  
 
- 
-  
   display: inline-block;
   width: clamp(950, 1000, 1100);
 
@@ -122,8 +116,6 @@ header {
   min-height: 50px;
 
 
- 
-  
 }
 
 #m-bibliography {
@@ -131,8 +123,6 @@ header {
   min-height: 50px;
  
 
- 
-  
 }
 
 #m-ext_urls {
@@ -140,8 +130,6 @@ header {
   min-height: 50px;
  
 
- 
-  
 }
 
 #m-misc {
@@ -149,8 +137,6 @@ header {
   min-height: 50px;
  
 
- 
-  
 }
 
 .link {
@@ -160,6 +146,32 @@ header {
 
 .link:hover {
   text-decoration: underline;
+}
+#m-head_categories {
+  color: black;
+  width: fit-content;
+}
+
+#m-head_categories-content {
+  display: none;
+  position: absolute;
+  background-color: #26292e;
+  min-width: 130px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  padding: 12px 16px;
+  border-bottom: 2px solid #31363a;
+}
+
+#m-head_categories:hover #m-head_categories-content {
+  display: block;
+}
+
+#m-head_categories:hover {
+  color: rgba(0,0,0,0.2);
+}
+
+a:before {
+  content: '\01AA  ';
 }
 
 #m-misc-languages {
@@ -198,9 +210,7 @@ header {
   right: -20px;
   top: 0px;
   z-index: 10;
-  width: 30px;
- 
-  flex-direction: column;
+  width: 30px;flex-direction: column;
 }
 
 #m-side_tools {
@@ -220,9 +230,7 @@ header {
   clear: left;
   float: right;
   border-style: solid;
-
- 
-  background-color: #303338;
+background-color: #303338;
   margin-left: 10px;
 }
 
