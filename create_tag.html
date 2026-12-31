@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Tag - lory</title>
+</head>
+<body>
+    <form>
+        <h1>Create tag</h1>
+        <br>
+        <input type="number" placeholder="project id (optional)" id="f-p_id">
+        <br>
+        <input type="text" placeholder="name" id="f-t_name" required>
+        <br>
+        <input type="text" placeholder="description" id="f-t_desc">
+        <br>
+        <input type="color" placeholder="tag color" id="f-t_clr" value="#000000">
+        <br>
+        <input type="checkbox" id="f-t_ig"><label for="f-t_ig">Global tag</label>
+        <br>
+        <input type="button" id="f-t_crt_btn" value="Create Tag">
+        <br>
+        <p id="f-msg"></p>
+    </form>
+</body>
+<script src="./create_tag.js" defer></script>
+</html>
