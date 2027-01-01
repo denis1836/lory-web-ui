@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const nameInput = document.getElementById('f-t_name');
     const descInput = document.getElementById('f-t_desc');
     const colorInput = document.getElementById('f-t_color');
+    const colorAllInput = document.getElementById('f-t_colors_all');
     const globalInput = document.getElementById('f-t_ig');
 
     const listTagsBtn = document.getElementById("f-t_list_btn");
@@ -37,13 +38,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         tBox.style.color = "black";
 
         const pId = parseInt(pIdInput.value, 10);
-        const color = colorInput.value.trim();
+        const color = colorAllInput.checked ? null : (colorInput.value.trim() || null);
 
         const payload = {
             project_id: pId || null,
             name: nameInput.value.trim() || null,
             description: descInput.value.trim() || null,
-            color: color && color !== "all" ? color : null,
+            color: color,
             global: Boolean(globalInput.checked),
         };
 
@@ -104,5 +105,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     };
 
+    const syncColorDisplay = () => {
+        colorInput.style.display = colorAllInput.checked ? "none" : "";
+    };
+
     listTagsBtn.addEventListener('click', listTags);
+    colorAllInput.addEventListener("change", syncColorDisplay);
+    
+    syncColorDisplay();
 });
